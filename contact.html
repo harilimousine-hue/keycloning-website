@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEYCLONING.COM - Contact Us</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom styles for card and body */
+    .modal-content-card {
+        background-color: #1f2937; /* Gray 800 */
+        border: 2px solid #fbbf24; /* Yellow 500/600 */
+    }
+    .main-content {
+        min-height: calc(100vh - 84px - 56px); 
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col font-sans">
+
+  <header class="bg-gray-800 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <svg class="h-8 w-8 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2v7m-7 0v7m7-7v1m-7-7v1m-7 0V9a2 2 0 012-2h2a2 2 0 012 2v5m-1.4 0H9m-4.4 0H5m4.4 0v1m-7-7v1m-7-7v1m-7 0V9a2 2 0 012-2h2a2 2 0 012 2v5m-1.4 0H9m-4.4 0H5"></path></svg>
+        <span class="text-2xl font-semibold tracking-wider">KEYCLONING.COM</span>
+      </div>
+
+      <nav class="hidden md:flex space-x-4">
+        <a href="index.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">HOME</a>
+        <a href="services.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">KEY SERVICES</a>
+        <a href="make-model.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">MAKE AND MODEL</a>
+        <a href="location.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">LOCATION</a>
+        <a href="contact.html" class="bg-yellow-600 text-white px-3 py-2 rounded-md text-sm font-medium transition duration-300 hover:bg-yellow-500 font-semibold">CONTACT US</a>
+        <a href="login.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">CUSTOMER LOGIN</a>
+      </nav>
+
+      <button id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="md:hidden hidden">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="index.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">HOME</a>
+        <a href="services.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">KEY SERVICES</a>
+        <a href="make-model.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">MAKE AND MODEL</a>
+        <a href="location.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">LOCATION</a>
+        <a href="contact.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white bg-yellow-600 hover:bg-yellow-500">CONTACT US</a>
+        <a href="login.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">CUSTOMER LOGIN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow flex items-center justify-center p-6 main-content bg-gray-900">
+    <div id="contactModalContent" class="modal-content-card p-8 rounded-xl shadow-2xl w-full max-w-lg">
+        <div class="flex justify-between items-center border-b border-gray-600 pb-4 mb-6">
+            <h2 class="text-2xl font-light text-white tracking-wider">Contact Our Office</h2>
+        </div>
+
+        <div class="space-y-6 text-gray-300">
+            <h3 class="text-xl font-semibold text-yellow-400 mb-2">J S Associates</h3>
+
+            <div class="p-4 bg-gray-700 rounded-lg">
+                <p class="text-sm font-medium text-gray-400 mb-1">Office Address:</p>
+                <p class="text-base font-semibold">No. 82A, First Floor, Red Hills Rd, Sundaram Nagar, Perundevi Ammal Nagar, Balakumaran Nagar, Ponniammanmedu, Chennai, Tamil Nadu 600082</p>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 bg-gray-700 rounded-lg text-center">
+                    <p class="text-sm font-medium text-gray-400 mb-1">Call Us</p>
+                    <a href="tel:+91 9500-555-551" class="text-xl font-bold text-yellow-500 hover:text-yellow-400 transition duration-300">+91 9500-555-551</a>
+                </div>
+                <div class="p-4 bg-gray-700 rounded-lg text-center">
+                    <p class="text-sm font-medium text-gray-400 mb-1">Email</p>
+                    <a href="mailto:info@keycloning.com" class="text-xl font-bold text-yellow-500 hover:text-yellow-400 transition duration-300">info@keycloning.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+  </main>
+
+  <footer class="bg-gray-800 text-gray-400 py-4">
+    <div class="max-w-7xl mx-auto text-center text-sm">
+      &copy; 2024 KEYCLONING.COM. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Toggle Mobile Menu
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+  </script>
+  <script src="chatbot.js"></script> 
+</body>
+</html>

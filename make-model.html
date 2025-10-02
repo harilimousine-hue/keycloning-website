@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEYCLONING.COM - Make and Model Price Estimate</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom styles for card and body */
+    .modal-content-card {
+        background-color: #1f2937; /* Gray 800 */
+        border: 2px solid #fbbf24; /* Yellow 500/600 */
+    }
+    .main-content {
+        min-height: calc(100vh - 84px - 56px); 
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col font-sans">
+
+  <header class="bg-gray-800 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <svg class="h-8 w-8 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2v7m-7 0v7m7-7v1m-7-7v1m-7 0V9a2 2 0 012-2h2a2 2 0 012 2v5m-1.4 0H9m-4.4 0H5m4.4 0v1m-7-7v1m-7-7v1m-7 0V9a2 2 0 012-2h2a2 2 0 012 2v5m-1.4 0H9m-4.4 0H5"></path></svg>
+        <span class="text-2xl font-semibold tracking-wider">KEYCLONING.COM</span>
+      </div>
+
+      <nav class="hidden md:flex space-x-4">
+        <a href="index.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">HOME</a>
+        <a href="services.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">KEY SERVICES</a>
+        <a href="make-model.html" class="bg-yellow-600 text-white px-3 py-2 rounded-md text-sm font-medium transition duration-300 hover:bg-yellow-500 font-semibold">MAKE AND MODEL</a>
+        <a href="location.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">LOCATION</a>
+        <a href="contact.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">CONTACT US</a>
+        <a href="login.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">CUSTOMER LOGIN</a>
+      </nav>
+
+      <button id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="md:hidden hidden">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="index.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">HOME</a>
+        <a href="services.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">KEY SERVICES</a>
+        <a href="make-model.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white bg-yellow-600 hover:bg-yellow-500">MAKE AND MODEL</a>
+        <a href="location.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">LOCATION</a>
+        <a href="contact.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">CONTACT US</a>
+        <a href="login.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">CUSTOMER LOGIN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow flex items-center justify-center p-6 main-content bg-gray-900">
+    <div id="makeModelModalContent" class="modal-content-card p-8 rounded-xl shadow-2xl w-full max-w-sm md:max-w-lg">
+        <div class="flex justify-between items-center border-b border-gray-600 pb-4 mb-6">
+          <h2 class="text-2xl font-light text-white tracking-wider">Get a Price Estimate</h2>
+        </div>
+
+        <div class="space-y-6">
+          <div>
+            <label for="make-select" class="block text-sm font-medium text-gray-400 mb-2">1. Select Make:</label>
+            <select id="make-select" class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg focus:ring-yellow-500 focus:border-yellow-500">
+              <option value="">-- Select Car Make --</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="model-select" class="block text-sm font-medium text-gray-400 mb-2">2. Select Model:</label>
+            <select id="model-select" class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg focus:ring-yellow-500 focus:border-yellow-500" disabled>
+              <option value="">-- Select Model --</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="service-select" class="block text-sm font-medium text-gray-400 mb-2">3. Select Service Type:</label>
+            <select id="service-select" class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg focus:ring-yellow-500 focus:border-yellow-500" disabled>
+              <option value="">-- Select Service Type --</option>
+            </select>
+          </div>
+
+          <div class="mt-8 p-5 bg-gray-900 border-l-4 border-yellow-600 shadow-lg text-white">
+            <p class="text-xl font-semibold text-gray-300">Estimated Price:</p>
+            <p id="price-display" class="text-3xl mt-2 text-yellow-500 font-extrabold tracking-widest">---</p>
+            <p class="text-base mt-3 text-gray-400">
+              Warranty Period: <span id="warranty-display" class="font-bold text-yellow-600">---</span>
+            </p>
+          </div>
+        </div>
+      </div>
+  </main>
+
+  <footer class="bg-gray-800 text-gray-400 py-4">
+    <div class="max-w-7xl mx-auto text-center text-sm">
+      &copy; 2024 KEYCLONING.COM. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // --- 0. DATA STRUCTURES (Retained from original file) ---
+    const staticLuxuryServices = (cloningPrice) => ({
+        "New Key Cloning": { price: `₹${cloningPrice}`, warranty: "12 Months" },
+        "Key Repair (Internal)": { price: `₹8000`, warranty: "6 Months" },
+        "Lost Key Replacement (All Keys Lost)": { price: `₹${cloningPrice + 5000}`, warranty: "12 Months" },
+        "Shell Change / Re-shelling": { price: `₹3000`, warranty: "No Warranty" },
+        "Battery Change": { price: `₹500`, warranty: "12 Months" },
+        "Key Cutting (Blade Only)": { price: `₹1500`, warranty: "No Warranty" },
+    });
+
+    const staticDefaultServices = (cloningPrice) => ({
+        "New Key Cloning": { price: `₹${cloningPrice}`, warranty: "12 Months" },
+        "Key Repair (Internal)": { price: `₹2000`, warranty: "6 Months" },
+        "Lost Key Replacement (All Keys Lost)": { price: `₹${cloningPrice + 2000}`, warranty: "12 Months" },
+        "Shell Change / Re-shelling": { price: `₹500`, warranty: "No Warranty" },
+        "Battery Change": { price: `₹200`, warranty: "12 Months" },
+        "Key Cutting (Blade Only)": { price: `₹300`, warranty: "No Warranty" },
+    });
+    
+    const standardServices = (cloningPrice) => staticDefaultServices(cloningPrice);
+    const luxuryServices = (cloningPrice) => staticLuxuryServices(cloningPrice);
+
+    // --- EXPANDED CAR DATA LIST (CONSOLIDATED) ---
+    const carData = {
+        // Luxury Segment
+        "BENZ": {
+            "GLC": luxuryServices(30000), "GLE": luxuryServices(32000), "AMG CLE": luxuryServices(35000), "GLA": luxuryServices(28000), "C-Class": luxuryServices(30000), "E-Class": luxuryServices(32000), "A-Class Limousine": luxuryServices(27000), "G-Class": luxuryServices(45000), "GLS": luxuryServices(38000), "Maybach S-Class": luxuryServices(50000), "S-Class": luxuryServices(40000), "Maybach S-GLS": luxuryServices(52000), "CLE Cabriolet": luxuryServices(35000), "AMG G-Class": luxuryServices(48000), "AMG GT 63": luxuryServices(42000), "AMG GLA-35": luxuryServices(30000), "EQS": luxuryServices(38000), "G580 with EQ": luxuryServices(46000), "Maybach SL-680": luxuryServices(55000), "AMG C-43": luxuryServices(32000), "AMG GLE Coupe": luxuryServices(35000), "EQB": luxuryServices(29000), "AMG SL-55 Roadster": luxuryServices(50000), "AMG A-45 S": luxuryServices(28000), "AMG E-53 Cabriolet": luxuryServices(34000), "EQA": luxuryServices(27000), "EQS SUV": luxuryServices(39000), "AMG S-63 E": luxuryServices(45000), "AMG GT-63 S 4 Matic": luxuryServices(44000), "AMG EQS": luxuryServices(40000), "EQE SUV": luxuryServices(36000), "AMG GT 63 S E": luxuryServices(45000),
+        },
+        "BMW": {
+            "3 Series LWB": luxuryServices(28000), "X3": luxuryServices(30000), "X7": luxuryServices(35000), "5 Series": luxuryServices(32000), "M5": luxuryServices(40000), "2 Series Gran Coupe": luxuryServices(26000), "X1": luxuryServices(27000), "M340i": luxuryServices(30000), "M4": luxuryServices(38000), "X5": luxuryServices(33000), "Z4": luxuryServices(35000), "7 Series": luxuryServices(38000), "M8": luxuryServices(42000), "M2": luxuryServices(35000), "XM": luxuryServices(45000), "iX1 LWB": luxuryServices(28000), "i4": luxuryServices(30000), "iX1": luxuryServices(27000), "i7": luxuryServices(40000), "X4 M40i": luxuryServices(32000), "iX": luxuryServices(35000), "6 Series": luxuryServices(33000), "i5": luxuryServices(34000), "i8": luxuryServices(40000), "1 Series": luxuryServices(26000),
+        },
+        // Standard Segment
+        "CHEVROLET": {
+            "AVEO": standardServices(3500), "AVEO – U-VA": standardServices(3500), "Beat": standardServices(3200), "Captiva": standardServices(4500), "Cruze": standardServices(4000), "Enjoy": standardServices(3800), "Forester": standardServices(4200), "Optra": standardServices(3500), "Magnum": standardServices(3800), "Optra Magnum": standardServices(3800), "Optra SRV": standardServices(3800), "Sail": standardServices(3500), "Sail Hatchback": standardServices(3500), "Silverado": standardServices(5000), "Spark": standardServices(3200), "Tavera": standardServices(4500), "Tavera Neo": standardServices(4500), "Trailblazer": standardServices(4800),
+        },
+        "HONDA": {
+            "CITY": standardServices(5000), "Elevate": standardServices(5500), "Amaze": standardServices(4000), "Amaze 2nd Gen": standardServices(4200), "City Hybrid": standardServices(6000), "Jazz": standardServices(4500), "4th Gen City": standardServices(4800), "WRV": standardServices(4800), "Accord": standardServices(5500), "Accord-Hybrid": standardServices(6500), "BR-V": standardServices(5000), "Civic": standardServices(5500),
+        },
+        "HYUNDAI": {
+            "Creta": standardServices(5500), "Venue": standardServices(5000), "i10": standardServices(3800), "i10 Nios": standardServices(4000), "Exter": standardServices(4200), "Grand i10": standardServices(4000), "i20": standardServices(4500), "Aura": standardServices(4000), "Verna": standardServices(5000), "i20 N Line": standardServices(4800), "Tucson": standardServices(6000), "Alcazar": standardServices(6500), "Creta N Line": standardServices(5800), "Venue N Line": standardServices(5200), "Ioniq 5": standardServices(7000), "Kona Electric": standardServices(6500), "Santro": standardServices(3500), "Eon": standardServices(3200), "Xcent": standardServices(3800),
+        },
+        "KIA": {
+            "Sonet": standardServices(5200), "Seltos": standardServices(5800), "Carens": standardServices(6000), "Syros": standardServices(5000), "Carens Clavis": standardServices(6200), "Carnival": standardServices(6500), "EV6": standardServices(7000), "Carens Clavis EV": standardServices(7500), "EV9": standardServices(8000),
+        },
+        "MAHINDRA": {
+            "Thar": standardServices(6000), "XUV 3X0": standardServices(5000), "Scorpio": standardServices(5500), "Scorpio N": standardServices(6200), "XUV 300": standardServices(5000), "XUV 500": standardServices(5500), "XUV 700": standardServices(6500), "TUV 100": standardServices(4000), "TUV 300": standardServices(4500), "TUV 500": standardServices(5000), "TUV 700": standardServices(6000), "Thar Facelift": standardServices(6200), "Thar Roxx": standardServices(6000), "Bolero": standardServices(4500), "XEV 9e": standardServices(7000), "BE 6": standardServices(7000), "Bolero NEO": standardServices(4800), "XUV 400": standardServices(6800), "Bolero NEO PLUS": standardServices(5200), "Marazzo": standardServices(5500), "Verito": standardServices(4000), "Logan": standardServices(4000), "Nuvosport": standardServices(4200), "Verito Vibe": standardServices(4200),
+        },
+        "MARUTI": {
+            "Swift": standardServices(4000), "Victoris": standardServices(4000), "Baleno": standardServices(4200), "Brezza": standardServices(4800), "Fronx": standardServices(4500), "ALTO": standardServices(3500), "ALTO K10": standardServices(3800), "Dzire": standardServices(4500), "WAGON-R": standardServices(4000), "Grand Vitara": standardServices(5500), "S-Presso": standardServices(3800), "Ertiga": standardServices(4700), "Celerio": standardServices(4000), "XL-6": standardServices(5000), "IGNIS": standardServices(4200), "Jimny": standardServices(5800), "Eeco": standardServices(4000), "Invicto": standardServices(6500), "Ciaz": standardServices(5000), "RITZ": standardServices(4000), "ZEN Estilo": standardServices(3500), "ZEN": standardServices(3500), "800": standardServices(3200), "SX4": standardServices(4500), "A Star": standardServices(4000), "Kizashi": standardServices(5000), "S-Cross": standardServices(5200), "Baleno Altura": standardServices(4500),
+        },
+        "MG": {
+            "Hector": standardServices(6000), "Astor": standardServices(6200), "Windsor EV": standardServices(6800), "M9 EV": standardServices(7000), "Comet EV": standardServices(5500), "Gloster": standardServices(7500), "Cyberster": standardServices(7200), "Hector Plus": standardServices(6500), "ZS EV": standardServices(6800),
+        },
+        "NISSAN": { // Corrected from NESSAN
+            "Magnite": standardServices(4500), "X-Trail": standardServices(5500), "Micra": standardServices(4000), "Sunny": standardServices(4200), "Terrano": standardServices(4800), "Murano": standardServices(5200), "370Z": standardServices(6000),
+        },
+        "RENAULT": {
+            "Triber": standardServices(4000), "Kiger": standardServices(4200), "KWID": standardServices(3800), "Duster": standardServices(4800), "Fluence": standardServices(4500), "Koleos": standardServices(5000), "Pulse": standardServices(4000), "Captur": standardServices(4500),
+        },
+        "SKODA": {
+            "Kylaq": standardServices(7000), "Slavia": standardServices(7500), "Kushaq": standardServices(7200), "Kodiaq": standardServices(8500), "Octavia": standardServices(8000), "Superb": standardServices(9000), "Fabia": standardServices(6500), "Laura": standardServices(7000), "Karoq": standardServices(7800), "Yeti": standardServices(7200),
+        },
+        "TATA": {
+            "Indica": standardServices(3500), "Indigo": standardServices(3800), "SUMO": standardServices(4000), "NANO": standardServices(3000), "Safari (Old)": standardServices(4500), "Hexa": standardServices(5000), "Safari": standardServices(5500), "Bolt": standardServices(4200), "Nexon": standardServices(4800), "Punch": standardServices(4500), "Tiago": standardServices(4000), "Altroz": standardServices(4500), "Harrier": standardServices(5200), "CURVV": standardServices(5800), "Tigor": standardServices(4200), "Tiago NRG": standardServices(4300), "Aria": standardServices(4800),
+        },
+        "TOYOTA": {
+            "Innova": standardServices(5000), "Innova Crysta": standardServices(5500), "Urban Cruiser Hyryder": standardServices(5800), "Urban Cruiser Taisor": standardServices(5200), "Glanza": standardServices(4500), "Fortuner": standardServices(6500), "Innova Hycross": standardServices(6000), "Fortuner Legender": standardServices(6800), "Hilux": standardServices(6500), "Camry": standardServices(7000), "Vellfire": standardServices(8000), "Rumion": standardServices(4800), "Land Cruiser": standardServices(8500), "Etios": standardServices(4000), "Qualis": standardServices(4200), "Prado": standardServices(7500),
+        },
+        "VOLKSWAGEN": {
+            "POLO": standardServices(6500), "AMEO": standardServices(6800), "T-ROC": standardServices(7500), "Tiguan Allspace": standardServices(8000), "Taigun": standardServices(7200), "Virtus": standardServices(7500), "GOLF GTI": standardServices(8500), "Tiguan R-Line": standardServices(8000),
+        },
+    };
+
+    // Helper function to populate any select dropdown
+    const populateSelect = (selectElement, data, placeholder) => {
+        const currentValue = selectElement.value;
+        selectElement.innerHTML = `<option value="">-- ${placeholder} --</option>`;
+        const keys = Object.keys(data || {});
+        
+        keys.sort((a, b) => a.localeCompare(b));
+        
+        selectElement.disabled = !keys.length && !selectElement.dataset.initial;
+        
+        keys.forEach(key => {
+            const option = document.createElement("option");
+            option.value = key;
+            option.textContent = key; 
+            selectElement.appendChild(option);
+        });
+
+        if (currentValue && keys.includes(currentValue)) {
+            selectElement.value = currentValue;
+        } else {
+            selectElement.value = "";
+        }
+    };
+    
+    // Logic for Make/Model (runs on page load)
+    function initMakeModelLogic() {
+        const makeSelect = document.getElementById("make-select");
+        const modelSelect = document.getElementById("model-select");
+        const serviceSelect = document.getElementById("service-select");
+        const priceDisplay = document.getElementById("price-display");
+        const warrantyDisplay = document.getElementById("warranty-display");
+
+        const resetPriceDisplay = () => {
+            priceDisplay.textContent = "---";
+            warrantyDisplay.textContent = "---";
+        }
+
+        const updateModels = () => {
+            resetPriceDisplay();
+            const selectedMake = makeSelect.value;
+            const modelData = carData[selectedMake] || null;
+            
+            populateSelect(modelSelect, modelData, "Select Model"); 
+            modelSelect.disabled = !selectedMake || !modelData || Object.keys(modelData).length === 0;
+
+            populateSelect(serviceSelect, null, "Select Service Type");
+            serviceSelect.disabled = true;
+        };
+
+        const updateServiceTypes = () => {
+            resetPriceDisplay();
+            const selectedMake = makeSelect.value;
+            const selectedModel = modelSelect.value;
+            let serviceData = null;
+            
+            if (selectedMake && selectedModel) {
+                serviceData = carData[selectedMake][selectedModel];
+            }
+            
+            populateSelect(serviceSelect, serviceData, "Select Service Type");
+            serviceSelect.disabled = !selectedModel || !serviceData || Object.keys(serviceData).length === 0;
+        };
+
+        const displayPrice = () => {
+            const selectedMake = makeSelect.value;
+            const selectedModel = modelSelect.value;
+            const selectedService = serviceSelect.value;
+            
+            resetPriceDisplay();
+
+            if (selectedMake && selectedModel && selectedService) {
+                const data = carData[selectedMake]?.[selectedModel]?.[selectedService];
+                if (data) {
+                    priceDisplay.textContent = data.price;
+                    warrantyDisplay.textContent = data.warranty;
+                }
+            }
+        };
+
+        // Attach event listeners
+        makeSelect.addEventListener("change", updateModels);
+        modelSelect.addEventListener("change", updateServiceTypes);
+        serviceSelect.addEventListener("change", displayPrice);
+
+        // Initial population
+        makeSelect.dataset.initial = true;
+        populateSelect(makeSelect, carData, "Select Car Make");
+    }
+    
+    // Toggle Mobile Menu
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    document.addEventListener('DOMContentLoaded', initMakeModelLogic);
+  </script>
+  <script src="chatbot.js"></script> 
+</body>
+</html>

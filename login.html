@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEYCLONING.COM - Customer Login / Invoice Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom styles for card and body */
+    .modal-content-card {
+        background-color: #1f2937; /* Gray 800 */
+        border: 2px solid #fbbf24; /* Yellow 500/600 */
+    }
+    .main-content {
+        min-height: calc(100vh - 84px - 56px); 
+    }
+    /* Chatbot Button Styling */
+    .chatbot-button {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 50;
+        cursor: pointer;
+        padding: 1rem;
+        border-radius: 9999px; /* Full rounded */
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+    }
+    .chatbot-button:hover {
+        transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col font-sans">
+
+  <header class="bg-gray-800 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <svg class="h-8 w-8 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2v7m-7 0v7m7-7v1m-7-7v1m-7 0V9a2 2 0 012-2h2a2 2 0 012 2v5m-1.4 0H9m-4.4 0H5m4.4 0v1m-7-7v1m-7-7v1m-7 0V9a2 2 0 012-2h2a2 2 0 012 2v5m-1.4 0H9m-4.4 0H5"></path></svg>
+        <span class="text-2xl font-semibold tracking-wider">KEYCLONING.COM</span>
+      </div>
+
+      <nav class="hidden md:flex space-x-4">
+        <a href="index.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">HOME</a>
+        <a href="services.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">KEY SERVICES</a>
+        <a href="make-model.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">MAKE AND MODEL</a>
+        <a href="location.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">LOCATION</a>
+        <a href="contact.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">CONTACT US</a>
+        <a href="login.html" class="bg-yellow-600 text-white px-3 py-2 rounded-md text-sm font-medium transition duration-300 hover:bg-yellow-500 font-semibold">CUSTOMER LOGIN</a>
+      </nav>
+
+      <button id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="md:hidden hidden">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="index.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">HOME</a>
+        <a href="services.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">KEY SERVICES</a>
+        <a href="make-model.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">MAKE AND MODEL</a>
+        <a href="location.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">LOCATION</a>
+        <a href="contact.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">CONTACT US</a>
+        <a href="login.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white bg-yellow-600 hover:bg-yellow-500">CUSTOMER LOGIN</a>
+        <a href="login.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">CUSTOMER LOGIN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow flex items-center justify-center p-6 main-content bg-gray-900">
+    <div class="modal-content-card p-8 rounded-xl shadow-2xl w-full max-w-sm md:max-w-md">
+        <div class="text-center border-b border-gray-600 pb-4 mb-6">
+          <h2 class="text-3xl font-light text-white tracking-wider">Customer Portal</h2>
+          <p class="text-gray-400 mt-1">Manage Invoices and Service History</p>
+        </div>
+
+        <form class="space-y-6">
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-400 mb-2">Email Address</label>
+            <input type="email" id="email" required class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg focus:ring-yellow-500 focus:border-yellow-500" placeholder="your@email.com">
+          </div>
+
+          <div>
+            <label for="password" class="block text-sm font-medium text-gray-400 mb-2">Password</label>
+            <input type="password" id="password" required class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg focus:ring-yellow-500 focus:border-yellow-500" placeholder="••••••••">
+          </div>
+
+          <button type="submit" class="w-full px-4 py-3 bg-yellow-600 text-white font-bold rounded-lg shadow-md hover:bg-yellow-500 transition duration-300">
+            Log In
+          </button>
+          
+          <p class="text-center text-sm text-gray-400">
+            Don't have an account? 
+            <a href="#" class="text-yellow-500 hover:text-yellow-400 font-semibold" onclick="alert('Account creation is processed during your first service booking.')">Create Account</a>
+          </p>
+        </form>
+      </div>
+  </main>
+
+  <div id="chatbot-container">
+    </div>
+
+  <footer class="bg-gray-800 text-gray-400 py-4">
+    <div class="max-w-7xl mx-auto text-center text-sm">
+      &copy; 2024 KEYCLONING.COM. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="chatbot.js"></script>
+
+  <script>
+    // Toggle Mobile Menu
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

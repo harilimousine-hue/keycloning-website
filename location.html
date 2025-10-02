@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEYCLONING.COM - Service Locations</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom styles for card and body */
+    .modal-content-card {
+        background-color: #1f2937; /* Gray 800 */
+        border: 2px solid #fbbf24; /* Yellow 500/600 */
+    }
+    .main-content {
+        min-height: calc(100vh - 84px - 56px); 
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col font-sans">
+
+  <header class="bg-gray-800 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <svg class="h-8 w-8 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2v7m-7 0v7m7-7v1m-7-7v1m-7 0V9a2 2 0 012-2h2a2 2 0 012 2v5m-1.4 0H9m-4.4 0H5m4.4 0v1m-7-7v1m-7-7v1m-7 0V9a2 2 0 012-2h2a2 2 0 012 2v5m-1.4 0H9m-4.4 0H5"></path></svg>
+        <span class="text-2xl font-semibold tracking-wider">KEYCLONING.COM</span>
+      </div>
+
+      <nav class="hidden md:flex space-x-4">
+        <a href="index.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">HOME</a>
+        <a href="services.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">KEY SERVICES</a>
+        <a href="make-model.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">MAKE AND MODEL</a>
+        <a href="location.html" class="bg-yellow-600 text-white px-3 py-2 rounded-md text-sm font-medium transition duration-300 hover:bg-yellow-500 font-semibold">LOCATION</a>
+        <a href="contact.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">CONTACT US</a>
+        <a href="login.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">CUSTOMER LOGIN</a>
+      </nav>
+
+      <button id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="md:hidden hidden">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="index.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">HOME</a>
+        <a href="services.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">KEY SERVICES</a>
+        <a href="make-model.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">MAKE AND MODEL</a>
+        <a href="location.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white bg-yellow-600 hover:bg-yellow-500">LOCATION</a>
+        <a href="contact.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">CONTACT US</a>
+        <a href="login.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">CUSTOMER LOGIN</a>
+
+    </div>
+    </div>
+  </header>
+
+  <main class="flex-grow flex items-center justify-center p-6 main-content bg-gray-900">
+    <div id="locationModalContent" class="modal-content-card p-8 rounded-xl shadow-2xl w-full max-w-sm md:max-w-lg">
+        <div class="flex justify-between items-center border-b border-gray-600 pb-4 mb-6">
+            <h2 class="text-2xl font-light text-white tracking-wider">Verify Service Location</h2>
+        </div>
+
+        <div class="space-y-6">
+            <div>
+                <label for="state-select" class="block text-sm font-medium text-gray-400 mb-2">1. Select State:</label>
+                <select id="state-select" class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg focus:ring-yellow-500 focus:border-yellow-500">
+                    <option value="">-- Select State --</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="city-select" class="block text-sm font-medium text-gray-400 mb-2">2. Select City:</label>
+                <select id="city-select" class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg focus:ring-yellow-500 focus:border-yellow-500" disabled>
+                    <option value="">-- Select City --</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="area-select" class="block text-sm font-medium text-gray-400 mb-2">3. Select Area:</label>
+                <select id="area-select" class="w-full p-3 bg-gray-700 text-white border border-gray-600 rounded-lg focus:ring-yellow-500 focus:border-yellow-500" disabled>
+                    <option value="">-- Select Area --</option>
+                </select>
+            </div>
+
+            <div class="mt-8 p-5 bg-gray-900 border-l-4 border-yellow-600 shadow-lg text-white">
+                <p class="text-xl font-semibold text-gray-300">Pincode:</p>
+                <p id="pincode-display" class="text-3xl mt-2 text-yellow-500 font-extrabold tracking-widest">--</p>
+                <p id="service-status" class="text-base mt-3 text-gray-400">
+                    Service Status: <span id="status-text" class="font-bold text-yellow-600">Please select area</span>
+                </p>
+            </div>
+        </div>
+    </div>
+  </main>
+
+  <footer class="bg-gray-800 text-gray-400 py-4">
+    <div class="max-w-7xl mx-auto text-center text-sm">
+      &copy; 2024 KEYCLONING.COM. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Location State -> City -> Area -> Pincode
+    const locationData = {
+        "TAMIL_NADU": {
+            "CHENNAI": {
+                "T_Nagar": "600017",
+                "Adyar": "600020",
+                "Tambaram": "600045"
+            },
+            "COIMBATORE": {
+                "Gandhipuram": "641012"
+            }
+        },
+        "KARNATAKA": {
+            "BANGALORE": {
+                "Indiranagar": "560038",
+                "Koramangala": "560034"
+            }
+        }
+    };
+    
+    // Helper function to populate any select dropdown
+    const populateSelect = (selectElement, data, placeholder) => {
+        const currentValue = selectElement.value;
+        selectElement.innerHTML = `<option value="">-- ${placeholder} --</option>`;
+        const keys = Object.keys(data || {});
+        
+        keys.sort((a, b) => a.localeCompare(b));
+        
+        selectElement.disabled = !keys.length && !selectElement.dataset.initial;
+        
+        keys.forEach(key => {
+            const option = document.createElement("option");
+            option.value = key;
+            option.textContent = key.replace(/_/g, ' '); 
+            selectElement.appendChild(option);
+        });
+
+        if (currentValue && keys.includes(currentValue)) {
+            selectElement.value = currentValue;
+        } else {
+            selectElement.value = "";
+        }
+    };
+
+    // Logic for Location (runs on page load)
+    function initLocationLogic() {
+        const stateSelect = document.getElementById("state-select");
+        const citySelect = document.getElementById("city-select");
+        const areaSelect = document.getElementById("area-select");
+        const pincodeDisplay = document.getElementById("pincode-display");
+        const statusText = document.getElementById("status-text");
+
+        const updateStatus = (pincode, isServiceable) => {
+            pincodeDisplay.textContent = pincode || "--";
+            if (isServiceable) {
+                statusText.textContent = "Service Available - Book Now!";
+                statusText.className = 'font-bold text-green-500';
+            } else {
+                statusText.textContent = "Please select area";
+                statusText.className = 'font-bold text-yellow-600';
+            }
+        };
+
+        const updateCities = () => {
+            const selectedState = stateSelect.value;
+            const cityData = locationData[selectedState] || null;
+            populateSelect(citySelect, cityData, 'Select City');
+            populateSelect(areaSelect, null, 'Select Area');
+            citySelect.disabled = !selectedState;
+            areaSelect.disabled = true;
+            updateStatus(null, false);
+        };
+
+        const updateAreas = () => {
+            const selectedState = stateSelect.value;
+            const selectedCity = citySelect.value;
+            const areaData = locationData[selectedState] && locationData[selectedState][selectedCity] || null;
+            populateSelect(areaSelect, areaData, 'Select Area');
+            areaSelect.disabled = !selectedCity;
+            updateStatus(null, false);
+        };
+
+        const displayPincode = () => {
+            const state = stateSelect.value;
+            const city = citySelect.value;
+            const area = areaSelect.value;
+
+            if (state && city && area) {
+                const pincode = locationData[state][city][area];
+                updateStatus(pincode, true);
+            } else {
+                updateStatus(null, false);
+            }
+        };
+
+        stateSelect.addEventListener('change', updateCities);
+        citySelect.addEventListener('change', updateAreas);
+        areaSelect.addEventListener('change', displayPincode);
+
+        // Initial population
+        populateSelect(stateSelect, locationData, 'Select State');
+    }
+    
+    // Toggle Mobile Menu
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    document.addEventListener('DOMContentLoaded', initLocationLogic);
+  </script>
+  <script src="chatbot.js"></script> 
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEYCLONING.COM - Key Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom styles for tab and body */
+    .modal-content-card {
+        background-color: #1f2937; /* Gray 800 */
+        border: 2px solid #fbbf24; /* Yellow 500/600 */
+    }
+    .main-content {
+        min-height: calc(100vh - 84px - 56px); 
+    }
+    /* Tab Styling */
+    .tab-button {
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem 0.5rem 0 0;
+        transition: all 0.3s;
+        font-weight: 500;
+        color: #9ca3af; /* Gray 400 */
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        white-space: nowrap;
+        text-align: center;
+        flex-grow: 1;
+    }
+    .tab-button.active {
+        background-color: #111827; /* Gray 900 */
+        color: #fbbf24; /* Yellow 500 */
+        border-bottom-color: #fbbf24;
+    }
+    .tab-button:hover:not(.active) {
+        background-color: #374151; /* Gray 700 */
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col font-sans">
+
+  <header class="bg-gray-800 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <svg class="h-8 w-8 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2v7m-7 0v7m7-7v1m-7-7v1m-7 0V9a2 2 0 012-2h2a2 2 0 012 2v5m-1.4 0H9m-4.4 0H5m4.4 0v1m-7-7v1m-7-7v1m-7 0V9a2 2 0 012-2h2a2 2 0 012 2v5m-1.4 0H9m-4.4 0H5"></path></svg>
+        <span class="text-2xl font-semibold tracking-wider">KEYCLONING.COM</span>
+      </div>
+
+      <nav class="hidden md:flex space-x-4">
+        <a href="index.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">HOME</a>
+        <a href="services.html" class="bg-yellow-600 text-white px-3 py-2 rounded-md text-sm font-medium transition duration-300 hover:bg-yellow-500 font-semibold">KEY SERVICES</a>
+        <a href="make-model.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">MAKE AND MODEL</a>
+        <a href="location.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">LOCATION</a>
+        <a href="contact.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">CONTACT US</a>
+        <a href="login.html" class="text-gray-300 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition duration-300">CUSTOMER LOGIN</a>
+      </nav>
+
+      <button id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="md:hidden hidden">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="index.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">HOME</a>
+        <a href="services.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white bg-yellow-600 hover:bg-yellow-500">KEY SERVICES</a>
+        <a href="make-model.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">MAKE AND MODEL</a>
+        <a href="location.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">LOCATION</a>
+        <a href="contact.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">CONTACT US</a>
+        <a href="login.html" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white">CUSTOMER LOGIN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow flex items-start justify-center p-6 main-content bg-gray-900">
+    <div id="servicesModalContent" class="modal-content-card p-8 rounded-xl shadow-2xl w-full max-w-3xl">
+        <div class="flex justify-between items-center border-b border-gray-600 pb-4 mb-6">
+            <h2 class="text-2xl font-light text-white tracking-wider">Comprehensive Key Solutions</h2>
+        </div>
+
+        <div id="serviceTabs" class="flex flex-wrap md:flex-nowrap justify-start mb-4 bg-gray-700 rounded-lg">
+            </div>
+
+        <div id="serviceContent" class="p-5 bg-gray-900 rounded-lg border-l-4 border-yellow-600 shadow-xl min-h-[250px] text-gray-300">
+            </div>
+    </div>
+  </main>
+
+  <footer class="bg-gray-800 text-gray-400 py-4">
+    <div class="max-w-7xl mx-auto text-center text-sm">
+      &copy; 2024 KEYCLONING.COM. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // --- DATA STRUCTURES (Retained from original file) ---
+    const servicePages = {
+        'Key Replacement & Spare': {
+            title: "Car Key Replacement & Spare Duplication",
+            description: "For drivers in need of a **replacement** or **spare key**, KEYCLONING.COM provides reliable, same-day solutions. We handle precise duplication of your existing keys, including transponder chips and remote functions, ensuring you always have a backup. Our service is designed to be quick and affordable for all makes and models."
+        },
+        'Lost Car Key': {
+            title: "Emergency Lost Car Key Service (All Keys Lost)",
+            description: "If you have **lost all your car keys**, this is our emergency solution. Our mobile technicians can come to your location, cut a brand new key from scratch using your vehicle's lock data, and program it directly to the car's immobilizer system, often within an hour of arrival. This saves you the expense and hassle of towing your vehicle to a dealership."
+        },
+        'Key Programming': {
+            title: "Advanced Car Key Programming & Coding",
+            description: "Modern car keys are complex, containing sophisticated transponder chips and remote control electronics. We specialize in advanced **programming** and synchronization, linking new or replacement keys with your vehicle's Engine Control Unit (ECU) and immobilizer. This service covers key fobs, proximity keys, and smart keys for both high-end and standard vehicles."
+        },
+        'Key Repair': {
+            title: "Car Key Repair & Fob Re-shelling",
+            description: "Don't buy a new key if your old one is just worn out! We offer comprehensive **repair services** for broken key casings, non-functional buttons, and worn-out internal batteries or transponder coils. Our re-shelling process makes your key look and work like new at a fraction of the replacement cost, guaranteeing longevity and reliability."
+        },
+        'Key Cutting': {
+            title: "Precision Car Key Cutting Services",
+            description: "Whether it’s a standard blade or a high-security laser cut key, **precision key cutting** is paramount. We use state-of-the-art key cutting machinery to ensure your new key blade perfectly matches your original lock profile, guaranteeing smooth operation in the ignition and doors, preventing damage to your locks."
+        }
+    };
+    
+    // Logic for Service Tabs (runs on page load)
+    function initServicesLogic() {
+        const tabsContainer = document.getElementById("serviceTabs");
+        const contentArea = document.getElementById("serviceContent");
+        
+        // 1. Render Tab Buttons
+        Object.keys(servicePages).forEach(tabKey => {
+            const button = document.createElement('button');
+            button.className = 'tab-button text-xs sm:text-sm';
+            button.textContent = tabKey;
+            button.dataset.service = tabKey;
+            button.addEventListener('click', () => switchServiceTab(tabKey));
+            tabsContainer.appendChild(button);
+        });
+
+        // 2. Tab Switching Logic
+        function switchServiceTab(tabKey) {
+            // Update active state on buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                if (btn.dataset.service === tabKey) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Update content area
+            const page = servicePages[tabKey];
+            contentArea.innerHTML = `
+                <h3 class="text-2xl font-bold text-yellow-500 mb-4 border-b border-gray-700 pb-2">${page.title}</h3>
+                <p class="text-base leading-relaxed text-gray-300">${page.description}</p>
+            `;
+        }
+        
+        // 3. Set default tab (First one in the list)
+        const defaultTab = Object.keys(servicePages)[0];
+        if (defaultTab) {
+            switchServiceTab(defaultTab);
+        }
+    }
+    
+    // Toggle Mobile Menu
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Initial page load: show Home Content
+    document.addEventListener('DOMContentLoaded', initServicesLogic);
+  </script>
+  <script src="chatbot.js"></script> 
+</body>
+</html>
